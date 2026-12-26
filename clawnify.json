@@ -1,0 +1,113 @@
+{
+  "$schema": "https://app.clawnify.com/schema/v1/clawnify.json",
+  "version": 1,
+  "name": "Work orders",
+  "icon": "icon.svg",
+  "description": "Open-source work order board for manufacturers and workshops. Drop in the order sheet you already print, as a PDF or a photo, and AI fills in the customer, items, quantities and dates for you to check beside it. The shop floor works from a tablet with no accounts: red to do, orange in progress, green done, with a count of what is made.",
+  "tags": [
+    "manufacturing",
+    "production-tracking",
+    "shop-floor",
+    "work-orders",
+    "order-management",
+    "machine-shop",
+    "metalworking",
+    "kanban",
+    "document-ai"
+  ],
+  "app": {
+    "framework": "react+hono",
+    "database": true,
+    "storage": true
+  },
+  "env": {
+    "required": [
+      "OPENROUTER_API_KEY"
+    ]
+  },
+  "api": {
+    "public_routes": [
+      {
+        "path": "/floor/*",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/api/floor/**",
+        "methods": [
+          "GET",
+          "PATCH"
+        ]
+      },
+      {
+        "path": "/assets/**",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/pdfjs/**",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      {
+        "path": "/icon.svg",
+        "methods": [
+          "GET",
+          "HEAD"
+        ]
+      }
+    ]
+  },
+  "deploy": {
+    "subtitle": "Your order sheets on a board the shop floor works from, on a tablet",
+    "prompts": [
+      {
+        "key": "company",
+        "label": "Company name",
+        "placeholder": "e.g. Valdora Metalworks",
+        "required": true
+      },
+      {
+        "key": "language",
+        "label": "Language for the office and the tablets",
+        "placeholder": "English or Italian"
+      },
+      {
+        "key": "timezone",
+        "label": "Where the workshop is",
+        "placeholder": "e.g. Verona, Italy"
+      },
+      {
+        "key": "sheets",
+        "label": "What your order sheets look like",
+        "type": "textarea",
+        "placeholder": "e.g. Our own number is stamped top right. Codes starting with NV are the customer's, not ours"
+      },
+      {
+        "key": "open_orders",
+        "label": "Orders already open (optional)",
+        "type": "textarea",
+        "placeholder": "Paste a list, or say where it is"
+      },
+      {
+        "key": "details",
+        "label": "Anything else?",
+        "type": "textarea",
+        "placeholder": "e.g. a status for painting, or a column for the machine"
+      }
+    ]
+  },
+  "template": {
+    "displayName": "Work orders",
+    "category": "Operations",
+    "image": "https://raw.githubusercontent.com/clawnify/OpenWorkOrders/main/readme-banner.png",
+    "enabled": true
+  },
+  "agent": "agent.md"
+}

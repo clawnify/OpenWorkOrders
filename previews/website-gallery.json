@@ -1,0 +1,30 @@
+[
+  {
+    "src": "previews/sheet-to-order.png",
+    "alt": "Conceptual order sheet on paper with a stamped order number and a printed quantity of 48 crossed out and corrected to 36 by hand. In front of it, the form read from the sheet, with 36 filled in and a note asking to check that quantity.",
+    "caption": "A PDF, a scan or a phone photo becomes an order to check.",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "src": "previews/shop-floor-board.png",
+    "alt": "Conceptual shop-floor board on a tablet with three columns: to do in red, in progress in orange with bars for how much is made, and done today in green. Cards show the customer, order number, due date, item codes and quantities.",
+    "caption": "Red to do, orange in progress, green done.",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "src": "previews/count-pieces.png",
+    "alt": "Conceptual number pad on the tablet for item FLG-0125/A, with 950 of 1,200 pieces typed, large keys, an All 1,200 button and a Save button. Behind it, the order's items with a bar for the pieces made.",
+    "caption": "Count what is made with keys big enough for gloves.",
+    "width": 1600,
+    "height": 1000
+  },
+  {
+    "src": "previews/finish-note.png",
+    "alt": "Conceptual tablet question, Finish this order, with a note being left that says pallet 7 is by door 2, and buttons Not yet and Finish. Behind it, the order's history in the office, showing each count, who made it and when.",
+    "caption": "The shop floor finishes the order and leaves the office a note.",
+    "width": 1600,
+    "height": 1000
+  }
+]

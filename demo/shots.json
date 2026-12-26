@@ -1,0 +1,84 @@
+{
+  "shots": [
+    {
+      "name": "shop-floor-tablet",
+      "caption": "The tablet on the shop floor: red to do, orange in progress, green done, with no account to sign in to.",
+      "alt": "Three columns of orders with their item codes and quantities, late orders marked, and a bar for how much is made.",
+      "path": "/floor/demo-shop-floor",
+      "page": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "order-progress",
+      "caption": "One order: its items, how much of each is made, and who did what.",
+      "alt": "An order with its customer, due date and four items, each with a quantity and an amount made, above its history.",
+      "path": "/orders/ord-2041"
+    },
+    {
+      "name": "order-search",
+      "caption": "Every order by due date, searchable by customer, order number or item code.",
+      "alt": "A table of twelve orders with customer, job, numbers, items finished, due date and status.",
+      "path": "/orders"
+    },
+    {
+      "name": "tablet-link",
+      "caption": "Put the board on a tablet with one link or its code, and switch it off if a tablet is lost.",
+      "alt": "The tablet page with a scannable code, the link, and buttons to make a new link or switch it off.",
+      "path": "/tablet"
+    },
+    {
+      "name": "finish-order-video",
+      "caption": "Count the last pieces on the tablet, finish the order and leave a note for the office.",
+      "video": true,
+      "path": "/floor/demo-shop-floor",
+      "steps": [
+        {
+          "click": {
+            "selector": "button",
+            "text": "Rondine Pumps"
+          },
+          "seconds": 2
+        },
+        {
+          "click": {
+            "selector": "button",
+            "text": "AV-1077"
+          },
+          "seconds": 1.5
+        },
+        {
+          "click": {
+            "selector": "button",
+            "text": "All 40"
+          },
+          "seconds": 2
+        },
+        {
+          "click": {
+            "selector": "[role=radio]",
+            "text": "Done"
+          },
+          "seconds": 1.5
+        },
+        {
+          "type": {
+            "into": {
+              "selector": "[role=dialog] textarea"
+            },
+            "text": "On pallet 7, by door 2"
+          },
+          "seconds": 1.5
+        },
+        {
+          "click": {
+            "selector": "[role=dialog] button",
+            "text": "Finish"
+          },
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}
