@@ -188,9 +188,9 @@ export function TextField({ value, onChange, missing, num, className = "", ...re
   );
 }
 
-export function TextArea({ value, onChange, className = "", ...rest }: { value: string; onChange: (v: string) => void } & Omit<
+export function TextArea({ value, onChange, missing, className = "", ...rest }: { value: string; onChange: (v: string) => void; missing?: boolean } & Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>, "value" | "onChange">) {
-  return <textarea rows={3} {...rest} value={value} onChange={(e) => onChange(e.target.value)} className={`block resize-y bg-surface py-1.5 ${FIELD} ${className}`} />;
+  return <textarea rows={3} aria-invalid={missing || undefined} {...rest} value={value} onChange={(e) => onChange(e.target.value)} className={`block resize-y py-1.5 ${FIELD} ${missing ? MISSING : "bg-surface"} ${className}`} />;
 }
 
 /** A value edited where it stands: saved on Enter or on leaving it, put back

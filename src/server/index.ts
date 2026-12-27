@@ -2,8 +2,8 @@ import { caller, createApp, createRoute, hasRole, PageQuery, pagedResponse, page
 import type { Context } from "hono";
 import { get, query, run } from "./db";
 import {
-  addItems, countOrders, followItems, Item, ItemInput, ItemProgress, listOrders, loadOrder, moveOrder, Order, OrderDetail,
-  orderIdByNumber, OrderInput, record, removeSheet, setItemProgress, sheetResponse, StatusSchema, type Status,
+  addItems, countOrders, followItems, Item, ItemEdit, ItemInput, ItemProgress, listOrders, loadOrder, moveOrder, Order, OrderDetail,
+  orderIdByNumber, OrderEdit, OrderInput, record, removeSheet, setItemProgress, sheetResponse, StatusSchema, type Status,
 } from "./orders";
 import { Draft, ReadError, readSheet, type ReaderEnv } from "./reader";
 import { dayIn, startOfToday, zone } from "./time";
@@ -250,7 +250,7 @@ app.openapi(
     summary: "Change an order: its details, its status, or the closing note. Marking it done finishes every item",
     request: {
       params: Id,
-      ...body(OrderInput.partial().extend({ status: StatusSchema.optional(), closing_note: z.string().trim().max(1000).optional() })),
+      ...body(OrderEdit),
     },
     responses: { 200: json(OrderDetail), ...notFound, 409: json(Duplicate, "our_number is taken") },
   }),
@@ -313,7 +313,7 @@ app.openapi(
   createRoute({
     method: "patch", path: "/api/orders/{id}/items/{itemId}",
     summary: "Change an item, or record how much of it is made. The order's status follows its items",
-    request: { params: ItemId, ...body(ItemInput.partial().extend({ status: StatusSchema.optional(), done_quantity: z.number().min(0).max(1e9).optional() })) },
+    request: { params: ItemId, ...body(ItemEdit) },
     responses: { 200: json(OrderDetail), ...notFound },
   }),
   async (c) => {

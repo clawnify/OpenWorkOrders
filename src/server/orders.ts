@@ -13,33 +13,59 @@ export const StatusSchema = z.enum(STATUSES).openapi({
 
 // ── Shapes ──────────────────────────────────────────────────────────────────
 
-export const ItemInput = z.object({
+// Defaults belong to new records only. In an edit, a field left out must stay
+// as it is, and some zod versions fill a default in even through .partial().
+const ItemFields = z.object({
   code: z.string().trim().min(1).max(100),
-  description: z.string().trim().max(300).default(""),
+  description: z.string().trim().max(300),
   quantity: z.number().positive().max(1e9),
-  unit: z.string().trim().min(1).max(12).default("pcs"),
-  due_date: Day.nullable().default(null).openapi({ description: "Only when it differs from the order's" }),
+  unit: z.string().trim().min(1).max(12),
+  due_date: Day.nullable().openapi({ description: "Only when it differs from the order's" }),
 });
 
-export const Item = ItemInput.extend({
+export const ItemInput = ItemFields.extend({
+  description: ItemFields.shape.description.default(""),
+  unit: ItemFields.shape.unit.default("pcs"),
+  due_date: ItemFields.shape.due_date.default(null),
+});
+
+export const Item = ItemFields.extend({
   id: z.string(),
   done_quantity: z.number(),
   status: StatusSchema,
 }).openapi("Item");
 export type Item = z.infer<typeof Item>;
 
-export const OrderInput = z.object({
-  customer: z.string().trim().min(1).max(200),
-  title: z.string().trim().max(200).default("").openapi({ description: "Job or project name" }),
-  our_number: z.string().trim().max(60).default("").openapi({
-    description: "The company's own number for the order, as its ERP printed it. Unique when present",
-  }),
-  customer_number: z.string().trim().max(60).default("").openapi({ description: "The customer's purchase order number" }),
-  due_date: Day.nullable().default(null),
-  notes: z.string().trim().max(2000).default("").openapi({ description: "Instructions the shop floor sees" }),
+export const ItemEdit = ItemFields.partial().extend({
+  status: StatusSchema.optional(),
+  done_quantity: z.number().min(0).max(1e9).optional(),
 });
 
-export const Order = OrderInput.extend({
+const OrderFields = z.object({
+  customer: z.string().trim().min(1).max(200),
+  title: z.string().trim().max(200).openapi({ description: "Job or project name" }),
+  our_number: z.string().trim().max(60).openapi({
+    description: "The company's own number for the order, as its ERP printed it. Unique when present",
+  }),
+  customer_number: z.string().trim().max(60).openapi({ description: "The customer's purchase order number" }),
+  due_date: Day.nullable(),
+  notes: z.string().trim().max(2000).openapi({ description: "Instructions the shop floor sees" }),
+});
+
+export const OrderInput = OrderFields.extend({
+  title: OrderFields.shape.title.default(""),
+  our_number: OrderFields.shape.our_number.default(""),
+  customer_number: OrderFields.shape.customer_number.default(""),
+  due_date: OrderFields.shape.due_date.default(null),
+  notes: OrderFields.shape.notes.default(""),
+});
+
+export const OrderEdit = OrderFields.partial().extend({
+  status: StatusSchema.optional(),
+  closing_note: z.string().trim().max(1000).optional(),
+});
+
+export const Order = OrderFields.extend({
   id: z.string(),
   status: StatusSchema,
   closing_note: z.string().openapi({ description: "What the shop floor wrote when it finished the order" }),

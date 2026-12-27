@@ -135,7 +135,7 @@ export function NewOrderPage() {
       </Toolbar>
       {/* Outside the scrolling form: seen wherever in a long order Add was pressed. */}
       {(problem || existing || (pressed && missing)) && !busy && (
-        <div className="shrink-0 space-y-2 border-b border-border p-3">
+        <div className="shrink-0 space-y-2 border-b border-border px-4 py-3">
           {pressed && missing ? <Problem>{t(missing)}</Problem> : problem && <Problem>{problem}</Problem>}
           {existing && (
             <div role="alert" className="flex items-center justify-between gap-3 rounded-sm bg-warning-tint px-3 py-2 text-sm text-warning">
@@ -181,7 +181,7 @@ export function NewOrderPage() {
                       const check = tried && (!isEmpty(l) || (pressed && missing === "need_item"));
                       return (
                         <li key={l.key} className="grid grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)_2rem] items-start gap-1.5 rounded-md p-1.5 shadow-edge @md:grid-cols-[minmax(0,1fr)_8.25rem_5rem_2rem] md:@lg:grid-cols-[minmax(0,1fr)_8.25rem_6.5rem_2rem] max-md:@md:grid-cols-[minmax(0,1fr)_8.5rem_5.5rem_2rem]">
-                          <TextField aria-label={t("code")} placeholder={t("code")} value={l.code} missing={check && !l.code.trim()} onChange={(code) => changeLine(l.key, { code })} className="font-medium @max-md:col-span-2" />
+                          <TextArea rows={1} aria-label={t("code")} placeholder={t("code")} value={l.code} missing={check && !l.code.trim()} onChange={(code) => changeLine(l.key, { code: code.replace(/\s*\n\s*/g, " ") })} className="resize-none! font-medium field-sizing-content @max-md:col-span-2" />
                           <TextField num aria-label={t("quantity")} placeholder={t("quantity")} value={l.quantity} missing={check && amount(l) === null} onChange={(q) => changeLine(l.key, { quantity: q })} className="@max-md:order-1" />
                           <TextField aria-label={t("unit")} value={l.unit} onChange={(unit) => changeLine(l.key, { unit })} maxLength={12} className="@max-md:order-1 @max-md:col-span-2" />
                           <IconButton label={t("remove_item")} className="mt-0.5 max-md:mt-0" onClick={() => change({ lines: form.lines.filter((x) => x.key !== l.key) })}><X /></IconButton>

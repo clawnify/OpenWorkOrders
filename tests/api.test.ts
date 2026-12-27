@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import app from "../src/server/index";
+import { ItemEdit, OrderEdit } from "../src/server/orders";
 import { dayIn, startOfToday } from "../src/server/time";
 import { createTestD1 } from "./d1";
 
@@ -135,6 +136,21 @@ describe("orders", () => {
     const o = (await call("POST", "/api/orders", order({ title: "Hall 3", notes: "Paint RAL 7016" }))).body;
     const { body } = await call("PATCH", `/api/orders/${o.id}`, { due_date: null });
     expect([body.due_date, body.title, body.notes, body.customer, body.items.length]).toEqual([null, "Hall 3", "Paint RAL 7016", "Rivet & Sons", 2]);
+  });
+
+  // Checked on the rules themselves: whether .partial() fills a default in
+  // depends on the zod version, and a build may resolve another than this one.
+  it("has no defaults in the rules for an edit", () => {
+    const filled = [OrderEdit, ItemEdit].flatMap((edit) =>
+      Object.entries(edit.shape).filter(([, field]) => field.unwrap().safeParse(undefined).success).map(([name]) => name));
+    expect(filled).toEqual([]);
+  });
+
+  it("leaves an item's other fields alone in an edit", async () => {
+    const { call } = client();
+    const o = (await call("POST", "/api/orders", order({ items: [{ code: "TB-1", description: "Tube", quantity: 12.5, unit: "m", due_date: "2027-01-08" }] }))).body;
+    const { body } = await call("PATCH", `/api/orders/${o.id}/items/${o.items[0].id}`, { done_quantity: 4 });
+    expect(body.items[0]).toMatchObject({ code: "TB-1", description: "Tube", quantity: 12.5, unit: "m", due_date: "2027-01-08", done_quantity: 4 });
   });
 
   it("finds orders by customer, number or item code, and treats % as a character", async () => {

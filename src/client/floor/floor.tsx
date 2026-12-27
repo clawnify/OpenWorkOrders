@@ -127,7 +127,7 @@ function FloorCard({ order: o, today, onOpen }: { order: Order; today: string; o
     <button type="button" onClick={onOpen} className="block w-full rounded-md bg-surface p-4 text-left shadow-edge active:bg-sunken focus-visible:outline-2 focus-visible:outline-ring">
       <span className="block text-xl leading-snug font-semibold break-words">{o.customer}</span>
       <span className="mt-0.5 flex items-baseline justify-between gap-3 text-base">
-        <span className="min-w-0 truncate text-muted">{[o.our_number, o.title].filter(Boolean).join(" · ")}</span>
+        <span className="line-clamp-2 min-w-0 break-words text-muted">{[o.our_number, o.title].filter(Boolean).join(" · ")}</span>
         {o.status !== "done" && <Due day={o.next_due} today={today} open />}
       </span>
       {o.first_items.map((i, n) => (

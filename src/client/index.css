@@ -187,6 +187,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The browser draws its clear button in bright blue. */
+input[type="search"]::-webkit-search-cancel-button {
+  filter: grayscale(1);
+}
+
 /* Agent / touch mode (?agent sets data-agent on <html>): 40px targets. */
 [data-agent] button,
 [data-agent] input:not([type="checkbox"], [type="radio"]),
